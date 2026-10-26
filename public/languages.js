@@ -54,14 +54,19 @@ export const LANGUAGES = {
     ui: { start: "开始收听", listening: "正在收听…", waiting: "等待会议开始…", ended: "会议已结束。", keepOpen: "请保持此页面打开。", tapSound: "点这里重新打开声音。", leave: "离开", notFound: "找不到这个房间。请检查代码。" },
   },
   ar: {
-    name: "Arabic",
-    native: "العربية",
-    speechTag: "ar-SA",
+    name: "Arabic (Egyptian)",
+    native: "عربي مصري",
+    speechTag: "ar-EG",
     dir: "rtl",
-    guidance:
-      "Use simple Modern Standard Arabic that speakers of different dialects (Egyptian, Levantine, Iraqi, Gulf, North African) can all follow when they hear it. Prefer common everyday words over formal or literary ones. Write numbers, times and room numbers as Western digits (0-9).",
-    test: "مرحباً يا فريق. هذا اختبار لصوتي.",
-    ui: { start: "ابدأ الاستماع", listening: "جارٍ الاستماع…", waiting: "بانتظار بدء الاجتماع…", ended: "انتهى الاجتماع.", keepOpen: "أبقِ هذه الشاشة مفتوحة.", tapSound: "اضغط هنا لتشغيل الصوت مرة أخرى.", leave: "خروج", notFound: "لم يتم العثور على الغرفة. تحقق من الرمز." },
+    guidance: [
+      "Write in everyday Egyptian Arabic (العامية المصرية), the way an Egyptian supervisor in Cairo talks to their team. Do NOT use Modern Standard Arabic (فصحى); it sounds stiff and formal to Egyptians.",
+      "Use Egyptian words and grammar: ده/دي/دول (not هذا/هذه), اللي (not الذي), مش (not ليس/لا), عايز/عايزين, دلوقتي, النهارده, بكرة, كده, فين, إزاي, ليه, لازم (not يجب), عندنا (not لدينا), بـ for now (بنعمل) and هـ for future (هنبدأ, not سوف).",
+      "Use common Egyptian expressions where natural: يا جماعة, يا شباب, خلّوا بالكم, من فضلكم, شوية, كويس, تمام, ربنا معاكم.",
+      "Say أوضة/أوض for hotel rooms (not غرفة). Egyptian hotel staff use many English hotel words; keep them as they say them in Arabic letters (تشيك أوت, ستاي أوفر, VIP, سوبرفايزر, هاوس كيبينج).",
+      "Write numbers, times and room numbers as Western digits (0-9).",
+    ].join(" "),
+    test: "أهلاً يا جماعة. ده اختبار لصوتي.",
+    ui: { start: "ابدأ تسمع", listening: "بتسمع دلوقتي…", waiting: "مستنيين الاجتماع يبدأ…", ended: "الاجتماع خلص.", keepOpen: "سيب الشاشة دي مفتوحة.", tapSound: "دوس هنا عشان الصوت يرجع.", leave: "خروج", notFound: "مش لاقيين الكود ده. اتأكد منه تاني." },
   },
   hi: {
     name: "Hindi",
