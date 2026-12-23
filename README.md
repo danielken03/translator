@@ -6,9 +6,9 @@ Speak in English (like a housekeeping preshift). The app translates the meaning 
 
 ## What's turned on right now
 
-The app is **live rooms only, with no passcode**. The site opens on the Live room screen. The passcode and One phone mode are switched off in `public/features.js`; change `false` to `true` there and push to bring either one back (`APP_PASSCODE` must still be set in Vercel for the passcode to work).
+The app is **live rooms only, subtitles only, with no passcode**. ElevenLabs isn't used right now; set `roomVoice` to `true` in `public/features.js` to have phones speak the translation again. The site opens on the Live room screen. The passcode and One phone mode are switched off in `public/features.js`; change `false` to `true` there and push to bring either one back (`APP_PASSCODE` must still be set in Vercel for the passcode to work).
 
-With no passcode, anyone who has the link can start a room and use your Anthropic and ElevenLabs credits.
+With no passcode, anyone who has the link can start a room and use your Anthropic credits.
 
 ## How it works
 
@@ -65,17 +65,17 @@ Edit `public/languages.js`. Copy an entry and change the name, voice tag and the
 
 ## Live rooms (Speak → Live room)
 
-Your team listens on their own phones with earbuds and hears you in their language a few seconds behind, while you keep talking.
+Your team reads live subtitles in their language on their own phones, a few seconds behind, while you keep talking.
 
 1. On your phone: **Speak → Live room → Start a room**. You get a room code and a QR code.
-2. Team members open the site, tap **Listen** (or scan the QR), pick their language, and tap the big button. The Listen screen shows its words in the language they pick.
-3. Tap the mic and talk. Phrases are sent every few seconds as you speak (`public/chunker.js`; set `sendWhileTalking` to `false` in `public/features.js` to wait for pauses instead); listeners hear it in your cloned voice (or their phone's voice if ElevenLabs isn't set up) with captions.
+2. Team members open the site, tap **Join** (or scan the QR), pick their language, and tap the big button. The Join screen shows its words in the language they pick.
+3. Tap the mic and talk. Phrases are sent every few seconds as you speak (`public/chunker.js`; set `sendWhileTalking` to `false` in `public/features.js` to wait for pauses instead); everyone sees them as subtitles.
 4. **End room** when you're done. Rooms also expire on their own after 4 hours.
 
 Notes:
-- People can listen in Spanish, Egyptian Arabic or English (English is your own words, not translated). Each language costs its own ElevenLabs credits; the number of listeners doesn't matter.
+- People can read in Spanish, Egyptian Arabic or English (English is your own words, not translated). If `roomVoice` is on, each language costs its own ElevenLabs credits; the number of listeners doesn't matter.
 - Live rooms use faster models: `claude-haiku-5-5` and ElevenLabs `eleven_flash_v2_5` (about half the credits). Change with `ANTHROPIC_LIVE_MODEL` / `ELEVENLABS_LIVE_MODEL`.
-- Listeners must keep the page open with the screen on (the page tries to keep it awake).
+- People must keep the page open with the screen on (the page tries to keep it awake).
 
 ### Setup: Upstash Redis (free)
 Live rooms need a small database to pass sentences to listeners.

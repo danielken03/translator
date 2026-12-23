@@ -6,6 +6,9 @@ export const FEATURES = {
   passcode: false,
   // "One phone" mode: translate a whole preshift and play it from one phone.
   onePhone: false,
+  // Live rooms: also play the translation out loud on each person's phone.
+  // false = subtitles only (faster, and no ElevenLabs credits).
+  roomVoice: false,
   // Live rooms: send phrases while you're still talking.
   // false = wait for each pause (slower, but translates whole sentences).
   sendWhileTalking: true,

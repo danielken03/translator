@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#14322f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Listen · Voice Translator</title>
+  <title>Join · Voice Translator</title>
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon.svg" />
@@ -26,7 +26,7 @@
 
   <nav class="tabs" aria-label="Mode">
     <a href="/" class="tab">🎙 Speak</a>
-    <a href="/listen" class="tab active" aria-current="page">🎧 Listen</a>
+    <a href="/listen" class="tab active" aria-current="page">💬 Join</a>
   </nav>
 
   <!-- Join -->
@@ -38,13 +38,12 @@
     <input id="code" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="K7M2" />
 
     <button id="startBtn" class="btn play wide" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z" fill="currentColor"/></svg>
-      <span id="startLabel">Start listening</span>
+      <span id="startLabel">Join the meeting</span>
     </button>
     <p id="joinError" class="status error" hidden></p>
   </section>
 
-  <!-- Listening -->
+  <!-- In the room -->
   <section id="room" class="card" hidden>
     <div class="live-head">
       <span id="statusDot" class="dot"></span>

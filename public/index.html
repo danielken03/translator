@@ -30,7 +30,7 @@
 
   <nav class="tabs" aria-label="Mode">
     <a href="/" class="tab active" aria-current="page">🎙 Speak</a>
-    <a href="/listen" class="tab">🎧 Listen</a>
+    <a href="/listen" class="tab">💬 Join</a>
   </nav>
 
   <!-- Passcode gate -->
@@ -122,7 +122,7 @@
     <div id="liveRoom">
       <section class="card" id="liveStart">
         <h2>Live room</h2>
-        <p class="muted">Your team joins on their own phones with earbuds and hears you in their language a few seconds after you speak. Each person picks their own language.</p>
+        <p class="muted">Your team joins on their own phones and reads what you say in their language, a few seconds after you say it. Each person picks their own language.</p>
         <button id="startRoomBtn" class="btn primary wide" type="button">Start a room</button>
         <p id="liveStartError" class="status error" hidden></p>
       </section>
@@ -147,7 +147,7 @@
           </button>
           <p id="liveRecordLabel" class="record-label">Tap to start talking</p>
         </div>
-        <p class="muted small">Just talk normally — your words are sent every few seconds, no need to stop. Your phone stays quiet; listeners hear it in their earbuds.</p>
+        <p class="muted small">Just talk normally — your words are sent every few seconds, no need to stop. Everyone reads along on their own phone.</p>
         <p id="liveWarning" class="note warn" hidden></p>
         <ol id="liveLines" class="live-lines"></ol>
         <button id="endRoomBtn" class="btn ghost wide" type="button" style="margin-top:12px">End room</button>
@@ -160,6 +160,7 @@
     <form method="dialog" class="sheet">
       <h2>Settings</h2>
 
+      <div id="voiceSettings">
       <label class="field-label" for="speed">Speaking speed</label>
       <select id="speed">
         <option value="0.85">Slower</option>
@@ -191,6 +192,7 @@
         </div>
         <p id="voiceMsg" class="small" hidden></p>
       </fieldset>
+      </div>
 
       <div id="setupStatus" class="setup"></div>
 

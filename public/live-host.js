@@ -126,7 +126,7 @@ async function refreshStatus() {
       $("listeners").textContent = "Waiting for people to join…";
     } else {
       const parts = Object.entries(s.byLanguage).map(([code, n]) => `${getLanguage(code).name} ${n}`);
-      $("listeners").textContent = `🎧 ${s.listeners} listening — ${parts.join(", ")}`;
+      $("listeners").textContent = `👥 ${s.listeners} joined — ${parts.join(", ")}`;
     }
   } catch (e) {
     if (e.status === 404) { showStartError("That room expired. Start a new one."); closeRoomUi(); }
@@ -252,7 +252,7 @@ async function push(seq, english, li, attempt) {
     const langs = Object.entries(out.languages || {});
     if (!langs.length) {
       li.className = "sent";
-      meta.textContent = "Sent — nobody listening yet";
+      meta.textContent = "Sent — nobody has joined yet";
       return;
     }
     const bad = langs.filter(([, r]) => !r.ok);

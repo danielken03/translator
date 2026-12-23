@@ -1,7 +1,9 @@
-// Listen page: join a live room and hear the speaker in your language.
-// Polls the server for new lines, then plays them one after another.
+// Join page: enter a live room and read the speaker's words in your language.
+// Polls the server for new lines and shows them as subtitles. When
+// FEATURES.roomVoice is on, it also plays them out loud one after another.
 
 import { LANGUAGES, DEFAULT_LANGUAGE, getLanguage } from "/languages.js";
+import { FEATURES } from "/features.js";
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -61,7 +63,7 @@ $("startBtn").addEventListener("click", () => {
     $("code").focus();
     return;
   }
-  unlockAudio();
+  if (FEATURES.roomVoice) unlockAudio();
   join(code);
 });
 
@@ -153,7 +155,7 @@ async function pollOnce() {
     S.lines.set(line.seq, line);
     if (!S.firstSeen.has(line.seq)) S.firstSeen.set(line.seq, Date.now());
     if (line.text && !S.firstSeen.has(`t${line.seq}`)) S.firstSeen.set(`t${line.seq}`, Date.now());
-    if (line.audio === "ready") prefetch(line.seq);
+    if (FEATURES.roomVoice && line.audio === "ready") prefetch(line.seq);
   }
   // Ask from the line we're about to play, so pending lines get re-checked.
   S.after = Math.max(S.after, S.next - 1);
@@ -203,6 +205,7 @@ function tick() {
     return;
   }
   if (line.skip || line.error || !line.text) { S.next++; tick(); return; }
+  if (!FEATURES.roomVoice) { addCaption(seq, line.text); S.next++; tick(); return; } // subtitles only
 
   if (line.audio === "ready") return playAudio(seq, line);
   if (line.audio === "pending" && Date.now() - (S.firstSeen.get(`t${seq}`) || seenAt) < WAIT_AUDIO_MS) return; // wait for the voice
@@ -279,6 +282,8 @@ $("soundBtn").addEventListener("click", () => {
 function addCaption(seq, text) {
   const list = $("captions");
   if (list.querySelector(`[data-seq="${seq}"]`)) return;
+  // Follow the newest line, unless they scrolled up to re-read something.
+  const following = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
   list.querySelectorAll("li.current").forEach((li) => li.classList.remove("current"));
   const li = document.createElement("li");
   li.dataset.seq = seq;
@@ -287,7 +292,7 @@ function addCaption(seq, text) {
   li.dir = getLanguage(lang).dir;
   li.textContent = text;
   list.appendChild(li);
-  li.scrollIntoView({ behavior: "smooth", block: "end" });
+  if (following) list.scrollTop = list.scrollHeight;
 }
 
 function setStatus() {

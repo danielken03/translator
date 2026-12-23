@@ -12,6 +12,8 @@ const MAX_CHUNK_CHARS = 3000;
 export default async function handler(req, res) {
   if (req.method !== "POST") return sendJson(res, 405, { error: "Use POST." });
 
+  if (!FEATURES.onePhone && !FEATURES.roomVoice) return sendJson(res, 403, { error: "Voice is turned off right now." });
+
   const config = getConfig(req);
   if (!checkPasscode(req, config)) return sendJson(res, 401, { error: "Wrong passcode." });
   if (!config.elevenKey) return sendJson(res, 500, { error: "Add your ElevenLabs API key in Settings (⚙)." });

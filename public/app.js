@@ -99,7 +99,7 @@ function renderSetup() {
   const line = (ok, okText, badText) => `<p class="${ok ? "ok" : "error"}">${ok ? "✓ " + okText : "✕ " + badText}</p>`;
   els.setupStatus.innerHTML =
     line(setup.translation, "Translation connected", "Translation key missing (ANTHROPIC_API_KEY)") +
-    (hasPhoneEleven()
+    (!(FEATURES.onePhone || FEATURES.roomVoice) ? "" : hasPhoneEleven()
       ? `<p class="ok">✓ Your ElevenLabs voice is saved on this phone</p>`
       : setup.voice
         ? `<p class="ok">✓ ElevenLabs voice set up in Vercel</p>`
@@ -766,6 +766,8 @@ els.forgetBtn.addEventListener("click", async () => {
 els.lockBtn.addEventListener("click", () => { els.settings.close(); lock(); });
 
 /* ---------- start ---------- */
+const usesVoice = FEATURES.onePhone || FEATURES.roomVoice;
+$("voiceSettings").hidden = !usesVoice;
 els.lockBtn.hidden = !FEATURES.passcode;
 els.forgetBtn.hidden = !FEATURES.onePhone;
 updateCount();

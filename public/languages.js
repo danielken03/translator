@@ -1,4 +1,4 @@
-// Languages people can listen in.
+// Languages people can follow along in.
 // Used by both the phone app and the server, so this is the one list to edit.
 //
 // To add a language: copy an entry, change the fields, and redeploy.
@@ -8,7 +8,7 @@
 //   dir       – "rtl" for right-to-left scripts (Arabic), otherwise "ltr"
 //   guidance  – extra instructions for the translator for this language
 //   test      – short sentence for "Test my voice"
-//   ui        – words on the Listen screen, in that language
+//   ui        – words on the Join screen, in that language
 //
 // Every language here is supported by ElevenLabs' multilingual voice model,
 // so your cloned voice can speak it.
@@ -22,7 +22,7 @@ export const LANGUAGES = {
     guidance:
       'Use neutral Latin American Spanish that works for people from Mexico, Colombia, Venezuela, Central America and elsewhere. Address the group as "ustedes" (never "vosotros"). Avoid slang or words specific to one country.',
     test: "Hola equipo. Esta es una prueba de mi voz.",
-    ui: { start: "Empezar a escuchar", listening: "Escuchando…", waiting: "Esperando a que empiece la reunión…", ended: "La reunión terminó.", keepOpen: "Mantenga esta pantalla abierta.", tapSound: "Toque aquí para activar el sonido otra vez.", leave: "Salir", notFound: "No encontramos esa sala. Revise el código." },
+    ui: { start: "Entrar a la reunión", listening: "En vivo", waiting: "Esperando a que empiece la reunión…", ended: "La reunión terminó.", keepOpen: "Mantenga esta pantalla abierta.", tapSound: "Toque aquí para activar el sonido otra vez.", leave: "Salir", notFound: "No encontramos esa sala. Revise el código." },
   },
   ar: {
     name: "Arabic (Egyptian)",
@@ -37,7 +37,7 @@ export const LANGUAGES = {
       "Write numbers, times and room numbers as Western digits (0-9).",
     ].join(" "),
     test: "أهلاً يا جماعة. ده اختبار لصوتي.",
-    ui: { start: "ابدأ تسمع", listening: "بتسمع دلوقتي…", waiting: "مستنيين الاجتماع يبدأ…", ended: "الاجتماع خلص.", keepOpen: "سيب الشاشة دي مفتوحة.", tapSound: "دوس هنا عشان الصوت يرجع.", leave: "خروج", notFound: "مش لاقيين الكود ده. اتأكد منه تاني." },
+    ui: { start: "ادخل الاجتماع", listening: "الترجمة شغالة", waiting: "مستنيين الاجتماع يبدأ…", ended: "الاجتماع خلص.", keepOpen: "سيب الشاشة دي مفتوحة.", tapSound: "دوس هنا عشان الصوت يرجع.", leave: "خروج", notFound: "مش لاقيين الكود ده. اتأكد منه تاني." },
   },
   en: {
     name: "English",
@@ -47,7 +47,7 @@ export const LANGUAGES = {
     sameAsSpoken: true, // no translation: live rooms pass the speaker's words straight through
     guidance: "",
     test: "Hello team. This is a test of my voice.",
-    ui: { start: "Start listening", listening: "Listening…", waiting: "Waiting for the meeting to start…", ended: "The meeting has ended.", keepOpen: "Keep this screen open.", tapSound: "Tap here to turn the sound back on.", leave: "Leave", notFound: "We can't find that room. Check the code." },
+    ui: { start: "Join the meeting", listening: "Live", waiting: "Waiting for the meeting to start…", ended: "The meeting has ended.", keepOpen: "Keep this screen open.", tapSound: "Tap here to turn the sound back on.", leave: "Leave", notFound: "We can't find that room. Check the code." },
   },
 };
 

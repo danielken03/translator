@@ -1,7 +1,7 @@
 {
   "name": "Voice Translator",
   "short_name": "Translator",
-  "description": "Speak in English, play it back in another language in your own voice.",
+  "description": "Speak in English; your team reads along in their language.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3efe7",

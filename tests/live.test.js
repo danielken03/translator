@@ -6,7 +6,7 @@ import { createMemoryRedis } from "../lib/memredis.js";
 import { FEATURES } from "../public/features.js";
 
 // These tests cover the whole app, so turn every feature on.
-Object.assign(FEATURES, { passcode: true, onePhone: true });
+Object.assign(FEATURES, { passcode: true, onePhone: true, roomVoice: true });
 
 _setRedisExecutor(createMemoryRedis());
 process.env.APP_PASSCODE = "pc";
@@ -127,6 +127,20 @@ test("without ElevenLabs, listeners get text for the phone voice", async () => {
   const p = (await call({ query: { action: "poll", code, lang: "es", after: 0, id: "L1" } })).json();
   assert.equal(p.lines[0].audio, "none");
   process.env.ELEVENLABS_API_KEY = "e";
+});
+
+test("subtitles only: no voice is made", async () => {
+  FEATURES.roomVoice = false;
+  const { code, hostToken } = (await call({ method: "POST", query: { action: "create" }, headers: { "x-app-passcode": "pc" } })).json();
+  await call({ query: { action: "poll", code, lang: "es", after: -1, id: "L1" } });
+  elevenCalls = []; anthropicCalls = [];
+  await call({ method: "POST", query: { action: "push", code }, headers: { "x-app-passcode": "pc", "x-room-token": hostToken }, body: { seq: 1, english: "Hello" } });
+  const p = (await call({ query: { action: "poll", code, lang: "es", after: 0, id: "L1" } })).json();
+  assert.equal(p.lines[0].text, "[Spanish] Hello");
+  assert.equal(p.lines[0].audio, "none");
+  assert.equal(elevenCalls.length, 0);
+  assert.match(anthropicCalls[0].system, /subtitles/);
+  FEATURES.roomVoice = true;
 });
 
 test("lines stay in order even if they arrive out of order", async () => {

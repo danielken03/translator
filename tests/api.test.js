@@ -5,7 +5,7 @@ import { translateWithClaude, buildSystemPrompt } from "../lib/translate.js";
 import { FEATURES } from "../public/features.js";
 
 // These tests cover the whole app, so turn every feature on.
-Object.assign(FEATURES, { passcode: true, onePhone: true });
+Object.assign(FEATURES, { passcode: true, onePhone: true, roomVoice: true });
 
 function mockReq({ method = "POST", headers = {}, body } = {}) {
   const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : []);
