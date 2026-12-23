@@ -20,7 +20,7 @@
       </span>
       <div>
         <h1>Voice Translator</h1>
-        <p class="sub">English <span aria-hidden="true">→</span> <span id="targetNative">Español</span></p>
+        <p class="sub" hidden>English <span aria-hidden="true">→</span> <span id="targetNative">Español</span></p>
       </div>
     </div>
     <button id="settingsBtn" class="icon-btn" aria-label="Settings">
@@ -45,12 +45,12 @@
   </section>
 
   <main id="app" hidden>
-    <div class="seg" role="tablist" aria-label="Speaking mode">
+    <div class="seg" id="modeSwitch" hidden role="tablist" aria-label="Speaking mode">
       <button id="modeOne" class="on" type="button" role="tab" aria-selected="true">One phone</button>
       <button id="modeLive" type="button" role="tab" aria-selected="false">Live room</button>
     </div>
 
-    <div id="onePhone">
+    <div id="onePhone" hidden>
     <!-- Step 1: Speak -->
     <section class="card step" id="stepSpeak">
       <div class="step-head">
@@ -119,7 +119,7 @@
     </div><!-- /onePhone -->
 
     <!-- Live room -->
-    <div id="liveRoom" hidden>
+    <div id="liveRoom">
       <section class="card" id="liveStart">
         <h2>Live room</h2>
         <p class="muted">Your team joins on their own phones with earbuds and hears you in their language a few seconds after you speak. Each person picks their own language.</p>

@@ -1,5 +1,7 @@
 import { getConfig, checkPasscode, readJson, sendJson } from "../lib/config.js";
 import { synthesize } from "../lib/tts.js";
+import { LANGUAGES } from "../public/languages.js";
+import { FEATURES } from "../public/features.js";
 
 // Turns ONE paragraph into audio in your cloned voice.
 // The app sends paragraphs one at a time so playback can start sooner
@@ -24,6 +26,10 @@ export default async function handler(req, res) {
 
   const text = String(body.text || "").trim();
   if (!text) return sendJson(res, 400, { error: "No text to speak." });
+  // With One phone mode off, this only makes the short "Test my voice" clips.
+  if (!FEATURES.onePhone && !Object.values(LANGUAGES).some((l) => l.test === text)) {
+    return sendJson(res, 403, { error: "One phone mode is turned off right now." });
+  }
   if (text.length > MAX_CHUNK_CHARS) return sendJson(res, 400, { error: "Paragraph too long to speak at once." });
 
   try {
@@ -33,8 +39,8 @@ export default async function handler(req, res) {
       voiceId: config.elevenVoiceId,
       model: config.elevenModel,
       speed: body.speed,
-      previousText: body.previous_text,
-      nextText: body.next_text,
+      previousText: FEATURES.onePhone ? body.previous_text : "",
+      nextText: FEATURES.onePhone ? body.next_text : "",
     });
     res.statusCode = 200;
     res.setHeader("Content-Type", "audio/mpeg");

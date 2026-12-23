@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { _setRedisExecutor } from "../lib/redis.js";
 import { createMemoryRedis } from "../lib/memredis.js";
+import { FEATURES } from "../public/features.js";
+
+// These tests cover the whole app, so turn every feature on.
+Object.assign(FEATURES, { passcode: true, onePhone: true });
 
 _setRedisExecutor(createMemoryRedis());
 process.env.APP_PASSCODE = "pc";

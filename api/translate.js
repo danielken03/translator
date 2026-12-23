@@ -1,9 +1,12 @@
 import { getConfig, checkPasscode, readJson, sendJson } from "../lib/config.js";
 import { translateWithClaude, MAX_INPUT_CHARS } from "../lib/translate.js";
 import { LANGUAGES, DEFAULT_LANGUAGE } from "../public/languages.js";
+import { FEATURES } from "../public/features.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return sendJson(res, 405, { error: "Use POST." });
+
+  if (!FEATURES.onePhone) return sendJson(res, 403, { error: "One phone mode is turned off right now." });
 
   const config = getConfig(req);
   if (!checkPasscode(req, config)) return sendJson(res, 401, { error: "Wrong passcode." });

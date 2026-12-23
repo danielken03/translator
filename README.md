@@ -4,6 +4,12 @@ Speak in English (like a housekeeping preshift). The app translates the meaning 
 
 **Live at:** https://translate.kenndoesdev.com
 
+## What's turned on right now
+
+The app is **live rooms only, with no passcode**. The site opens on the Live room screen. The passcode and One phone mode are switched off in `public/features.js`; change `false` to `true` there and push to bring either one back (`APP_PASSCODE` must still be set in Vercel for the passcode to work).
+
+With no passcode, anyone who has the link can start a room and use your Anthropic and ElevenLabs credits.
+
 ## How it works
 
 1. **Speak**: your phone's built-in voice typing turns your English into text (free). You can fix any mistakes before translating.

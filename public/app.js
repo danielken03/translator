@@ -5,6 +5,7 @@
 // Audio is cached on the phone, so replays don't use credits.
 
 import { LANGUAGES, DEFAULT_LANGUAGE, getLanguage } from "/languages.js";
+import { FEATURES } from "/features.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -60,13 +61,20 @@ async function api(path, body, { asBlob = false } = {}) {
 let setup = null;
 
 async function unlock() {
+  if (!FEATURES.passcode) {
+    // No passcode: show the app right away, then check the setup in the background.
+    els.app.hidden = false;
+    try { setup = await api("/api/check"); renderSetup(); } catch {}
+    if (FEATURES.onePhone) restoreLast();
+    return;
+  }
   const tried = passcode();
   try {
     setup = await api("/api/check");
     els.gate.hidden = true;
     els.app.hidden = false;
     renderSetup();
-    restoreLast();
+    if (FEATURES.onePhone) restoreLast();
   } catch (e) {
     if (tried) {
       els.gateError.textContent = e.message === "Passcode needed." ? "That passcode didn't work." : e.message;
@@ -96,7 +104,7 @@ function renderSetup() {
       : setup.voice
         ? `<p class="ok">✓ ElevenLabs voice set up in Vercel</p>`
         : `<p class="muted">○ ElevenLabs voice not added yet — using the phone's built-in voice</p>`) +
-    (setup.passcodeSet ? "" : `<p class="error">✕ No passcode set (APP_PASSCODE) — anyone with the link can use your credits</p>`);
+    (setup.passcodeSet || !FEATURES.passcode ? "" : `<p class="error">✕ No passcode set (APP_PASSCODE) — anyone with the link can use your credits</p>`);
 }
 
 /* ---------- speech recognition ---------- */
@@ -757,5 +765,7 @@ els.forgetBtn.addEventListener("click", async () => {
 els.lockBtn.addEventListener("click", () => { els.settings.close(); lock(); });
 
 /* ---------- start ---------- */
+els.lockBtn.hidden = !FEATURES.passcode;
+els.forgetBtn.hidden = !FEATURES.onePhone;
 updateCount();
 unlock();

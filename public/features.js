@@ -1,0 +1,9 @@
+// On/off switches for the whole app (used by the phone pages and the server).
+// Right now the app is live rooms only, with no passcode.
+// To bring something back, change false to true and push.
+export const FEATURES = {
+  // Ask for APP_PASSCODE before anyone can speak.
+  passcode: false,
+  // "One phone" mode: translate a whole preshift and play it from one phone.
+  onePhone: false,
+};

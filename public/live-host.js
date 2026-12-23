@@ -3,6 +3,7 @@
 
 import qrcode from "/vendor/qrcode.mjs";
 import { getLanguage } from "/languages.js";
+import { FEATURES } from "/features.js";
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -283,4 +284,5 @@ async function push(seq, english, li, attempt) {
 }
 
 /* ---------- start ---------- */
-setMode(store.get("speakMode", "one"));
+$("modeSwitch").hidden = !FEATURES.onePhone;
+setMode(FEATURES.onePhone ? store.get("speakMode", "one") : "live");
