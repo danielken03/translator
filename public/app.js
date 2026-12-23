@@ -638,6 +638,7 @@ function restoreLast() {
 /* ---------- language ---------- */
 const langSelect = $("language");
 for (const [code, l] of Object.entries(LANGUAGES)) {
+  if (l.sameAsSpoken) continue; // nothing to translate
   const opt = document.createElement("option");
   opt.value = code;
   opt.textContent = l.name === l.native ? l.name : `${l.name} — ${l.native}`;

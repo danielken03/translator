@@ -1,6 +1,6 @@
 # Voice Translator
 
-Speak in English (like a housekeeping preshift). The app translates the meaning into the language you pick (Spanish, French, Portuguese, Chinese, Arabic, Hindi, Filipino, Korean, Russian, Ukrainian or Turkish) and plays it through your Bluetooth speaker in your own cloned voice.
+Speak in English (like a housekeeping preshift). The app translates the meaning into Spanish or Egyptian Arabic and plays it through your Bluetooth speaker in your own cloned voice.
 
 **Live at:** https://translate.kenndoesdev.com
 
@@ -73,7 +73,7 @@ Your team listens on their own phones with earbuds and hears you in their langua
 4. **End room** when you're done. Rooms also expire on their own after 4 hours.
 
 Notes:
-- Up to 4 languages per room. Each language costs its own ElevenLabs credits; the number of listeners doesn't matter.
+- People can listen in Spanish, Egyptian Arabic or English (English is your own words, not translated). Each language costs its own ElevenLabs credits; the number of listeners doesn't matter.
 - Live rooms use faster models: `claude-haiku-5-5` and ElevenLabs `eleven_flash_v2_5` (about half the credits). Change with `ANTHROPIC_LIVE_MODEL` / `ELEVENLABS_LIVE_MODEL`.
 - Listeners must keep the page open with the screen on (the page tries to keep it awake).
 

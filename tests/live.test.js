@@ -102,15 +102,21 @@ test("full live room flow", async () => {
   assert.equal(a.type, "audio/mpeg");
   assert.equal(Buffer.from(a.raw).toString(), "FAKEMP3");
 
-  // a fifth language is refused once 4 are in use
-  for (const l of ["fr", "zh"]) await call({ query: { action: "poll", code, lang: l, after: -1, id: "X" + l } });
-  assert.equal((await call({ query: { action: "poll", code, lang: "ko", after: -1, id: "K" } })).status, 409);
+  // languages we removed are refused
+  assert.equal((await call({ query: { action: "poll", code, lang: "fr", after: -1, id: "F" } })).status, 400);
+
+  // English listeners get the speaker's words, voiced but not translated
+  await call({ query: { action: "poll", code, lang: "en", after: -1, id: "E" } });
+  anthropicCalls = []; elevenCalls = [];
+  await call({ method: "POST", query: { action: "push", code }, headers: host, body: { seq: 4, english: "um thank you everyone" } });
+  assert.equal(anthropicCalls.length, 2, "only Spanish and Arabic are translated");
+  assert.ok(elevenCalls.some((c) => c.text === "thank you everyone"));
 
   // end the room
   assert.equal((await call({ method: "POST", query: { action: "end", code }, headers: host })).status, 200);
   const after = (await call({ query: { action: "poll", code, lang: "es", after: 3, id: "L1" } })).json();
   assert.equal(after.ended, true);
-  assert.equal((await call({ method: "POST", query: { action: "push", code }, headers: host, body: { seq: 4, english: "more" } })).status, 409);
+  assert.equal((await call({ method: "POST", query: { action: "push", code }, headers: host, body: { seq: 5, english: "more" } })).status, 409);
 });
 
 test("without ElevenLabs, listeners get text for the phone voice", async () => {

@@ -22,7 +22,7 @@ for (const [code, l] of Object.entries(LANGUAGES)) {
   b.className = "lang-btn";
   b.dataset.code = code;
   b.setAttribute("role", "radio");
-  b.innerHTML = `<span class="native" lang="${code}" dir="${l.dir}">${l.native}</span><span class="en">${l.name}</span>`;
+  b.innerHTML = `<span class="native" lang="${code}" dir="${l.dir}">${l.native}</span>${l.name === l.native ? "" : `<span class="en">${l.name}</span>`}`;
   b.addEventListener("click", () => { lang = code; store.set("listenLang", code); renderLang(); });
   grid.appendChild(b);
 }
@@ -32,7 +32,9 @@ function pickInitialLanguage() {
   const saved = store.get("listenLang");
   if (saved && LANGUAGES[saved]) return saved;
   const nav = (navigator.language || "").toLowerCase();
-  for (const code of Object.keys(LANGUAGES)) if (nav.startsWith(code)) return code;
+  // Many Spanish and Arabic speakers keep their phone in English, so never
+  // pre-pick English; people who want it tap it once and it's remembered.
+  for (const [code, l] of Object.entries(LANGUAGES)) if (!l.sameAsSpoken && nav.startsWith(code)) return code;
   return DEFAULT_LANGUAGE;
 }
 

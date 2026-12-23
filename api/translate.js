@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   }
 
   const language = String(body.language || DEFAULT_LANGUAGE);
-  if (!LANGUAGES[language]) return sendJson(res, 400, { error: "That language isn't supported yet." });
+  if (!LANGUAGES[language] || LANGUAGES[language].sameAsSpoken) return sendJson(res, 400, { error: "That language isn't supported yet." });
 
   try {
     const result = await translateWithClaude({

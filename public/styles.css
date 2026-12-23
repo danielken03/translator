@@ -235,6 +235,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); }
   padding: 10px 12px; text-align: left; cursor: pointer;
   display: flex; flex-direction: column; gap: 2px;
 }
+.lang-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lang-btn .native { font-size: 18px; font-weight: 700; }
 .lang-btn .en { font-size: 13px; color: var(--muted); }
 .lang-btn.on { border-color: var(--accent); background: var(--accent-soft); }
