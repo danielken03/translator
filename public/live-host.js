@@ -1,9 +1,10 @@
 // Speaker side of a live room: start a room, show the code/QR, listen to the
-// speaker and send each sentence as soon as they pause.
+// speaker and send each phrase while they talk (see chunker.js).
 
 import qrcode from "/vendor/qrcode.mjs";
 import { getLanguage } from "/languages.js";
 import { FEATURES } from "/features.js";
+import { createChunker } from "/chunker.js";
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -155,7 +156,7 @@ try {
 
 /* ---------- listening to the speaker ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, talking = false, pushedInSession = 0, lastFinal = "", wakeLock = null;
+let rec = null, talking = false, wakeLock = null;
 
 if (!SR) {
   $("liveWarning").textContent = "This browser can't do voice typing. Use Chrome (Android) or Safari (iPhone).";
@@ -188,33 +189,18 @@ function stopTalking() {
 }
 
 function startSession() {
-  rec = new SR();
+  const self = (rec = new SR());
   rec.lang = "en-US";
   rec.interimResults = true;
   rec.continuous = true;
-  pushedInSession = 0;
-  lastFinal = "";
+
+  const chunker = createChunker({ whileTalking: FEATURES.sendWhileTalking });
 
   rec.onresult = (event) => {
-    let interim = "";
-    for (let i = 0; i < event.results.length; i++) {
-      const r = event.results[i];
-      const said = r[0].transcript.trim();
-      if (r.isFinal) {
-        if (i >= pushedInSession) {
-          // Some Android phones repeat earlier words in each new result;
-          // only send the new part.
-          let text = said;
-          if (lastFinal && text.toLowerCase().startsWith(lastFinal.toLowerCase())) text = text.slice(lastFinal.length).trim();
-          if (text) sendLine(text);
-          lastFinal = said;
-          pushedInSession = i + 1;
-        }
-      } else {
-        interim += said + " ";
-      }
-    }
-    showInterim(interim.trim());
+    const results = Array.from(event.results, (r) => ({ text: r[0].transcript, isFinal: r.isFinal }));
+    const { send, waiting } = chunker.update(results);
+    if (send) sendLine(send);
+    showInterim(waiting);
   };
   rec.onerror = (event) => {
     if (event.error === "not-allowed" || event.error === "service-not-allowed") {
@@ -223,7 +209,13 @@ function startSession() {
       stopTalking();
     }
   };
-  rec.onend = () => { if (talking) setTimeout(() => talking && startSession(), 150); };
+  rec.onend = () => {
+    const rest = chunker.flush();
+    if (rest) sendLine(rest);
+    showInterim("");
+    // Only restart if this is still the current session (not a quick stop/start).
+    if (talking && rec === self) setTimeout(() => talking && rec === self && startSession(), 150);
+  };
   try { rec.start(); } catch {}
 }
 

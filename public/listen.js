@@ -182,6 +182,12 @@ async function prefetch(seq) {
   return p;
 }
 
+// If the speaker gets ahead, talk a little faster until we've caught up.
+function catchUpRate(seq) {
+  const behind = S.count - seq;
+  return behind >= 4 ? 1.25 : behind >= 2 ? 1.12 : 1;
+}
+
 function tick() {
   if (!S.active || S.playing || S.blocked) return;
   const seq = S.next;
@@ -209,6 +215,7 @@ async function playAudio(seq, line) {
   if (!blob) { S.playing = false; return playPhoneVoice(seq, line); }
   const url = URL.createObjectURL(blob);
   player.src = url;
+  player.defaultPlaybackRate = player.playbackRate = catchUpRate(seq);
   player.onended = () => { URL.revokeObjectURL(url); S.blobs.delete(seq); done(); };
   player.onerror = () => { URL.revokeObjectURL(url); done(); };
   if (S.lines.has(seq + 1) && S.lines.get(seq + 1).audio === "ready") prefetch(seq + 1);
@@ -237,6 +244,7 @@ function playPhoneVoice(seq, line) {
     || voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(L.code));
   if (v) u.voice = v;
   u.lang = v ? v.lang : L.speechTag;
+  u.rate = catchUpRate(seq);
   u.onend = done;
   u.onerror = done;
   speechSynthesis.speak(u);

@@ -65,11 +65,11 @@ Edit `public/languages.js`. Copy an entry and change the name, voice tag and the
 
 ## Live rooms (Speak → Live room)
 
-Your team listens on their own phones with earbuds and hears you in their language a few seconds after each pause.
+Your team listens on their own phones with earbuds and hears you in their language a few seconds behind, while you keep talking.
 
 1. On your phone: **Speak → Live room → Start a room**. You get a room code and a QR code.
 2. Team members open the site, tap **Listen** (or scan the QR), pick their language, and tap the big button. The Listen screen shows its words in the language they pick.
-3. Tap the mic and talk. Each pause sends what you just said; listeners hear it in your cloned voice (or their phone's voice if ElevenLabs isn't set up) with captions.
+3. Tap the mic and talk. Phrases are sent every few seconds as you speak (`public/chunker.js`; set `sendWhileTalking` to `false` in `public/features.js` to wait for pauses instead); listeners hear it in your cloned voice (or their phone's voice if ElevenLabs isn't set up) with captions.
 4. **End room** when you're done. Rooms also expire on their own after 4 hours.
 
 Notes:

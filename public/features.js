@@ -6,4 +6,7 @@ export const FEATURES = {
   passcode: false,
   // "One phone" mode: translate a whole preshift and play it from one phone.
   onePhone: false,
+  // Live rooms: send phrases while you're still talking.
+  // false = wait for each pause (slower, but translates whole sentences).
+  sendWhileTalking: true,
 };
